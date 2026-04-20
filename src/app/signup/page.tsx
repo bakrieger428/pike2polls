@@ -1,10 +1,21 @@
+// DISABLED 2026-04-20 — Rider signup paused. To reactivate:
+//   1. Delete the redirect() call in SignupPage below
+//   2. Uncomment the original imports and JSX block further down
+//   3. Remove this banner
+import { redirect } from 'next/navigation';
+
+export const dynamic = 'force-dynamic';
+
+export default function SignupPage() {
+  redirect('/?ridesClosed=1');
+}
+
+/* ORIGINAL IMPLEMENTATION — preserved for reactivation
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { MultiStepForm } from '@/components/form';
 import { Container } from '@/components/layout';
 import { Alert } from '@/components/ui';
-
-export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Sign Up for a Ride | Pike2ThePolls',
@@ -12,11 +23,10 @@ export const metadata: Metadata = {
   robots: 'index, follow',
 };
 
-export default function SignupPage() {
+function OriginalSignupPage() {
   return (
     <div className="py-section bg-neutral-50 min-h-screen">
       <Container size="md">
-        {/* Page Header */}
         <div className="text-center mb-8">
           <h1 className="text-display-xl font-bold text-text-primary mb-4">
             Sign Up for Your Ride
@@ -27,9 +37,7 @@ export default function SignupPage() {
           </p>
         </div>
 
-        {/* Form Card */}
         <div className="bg-surface rounded-card shadow-card border border-border-light p-6 md:p-8">
-          {/* Info Alert */}
           <div className="mb-6">
             <Alert variant="info">
               <p className="text-body-sm">
@@ -39,11 +47,9 @@ export default function SignupPage() {
             </Alert>
           </div>
 
-          {/* Multi-Step Form */}
           <MultiStepForm />
         </div>
 
-        {/* Back to Home Link */}
         <div className="text-center mt-6">
           <Link
             href="/"
@@ -56,3 +62,4 @@ export default function SignupPage() {
     </div>
   );
 }
+*/

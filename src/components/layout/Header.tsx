@@ -45,9 +45,8 @@ export interface HeaderProps {
    */
   cta?: {
     label: string;
-    href: string;
     ariaLabel?: string;
-  };
+  } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
 
   /**
    * Mobile menu open state
@@ -143,15 +142,24 @@ export function Header({
                 {themeToggle}
               </div>
             )}
-            {cta && (
+            {cta && ('onClick' in cta && cta.onClick ? (
+              <button
+                type="button"
+                onClick={cta.onClick}
+                aria-label={cta.ariaLabel}
+                className="btn btn-primary px-6 py-3 text-body-md min-h-[44px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+              >
+                {cta.label}
+              </button>
+            ) : (
               <Link
-                href={cta.href}
+                href={cta.href!}
                 aria-label={cta.ariaLabel}
                 className="btn btn-primary px-6 py-3 text-body-md min-h-[44px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
               >
                 {cta.label}
               </Link>
-            )}
+            ))}
           </div>
 
           {/* Mobile Menu Button */}
@@ -247,14 +255,28 @@ export function Header({
 
             {cta && (
               <div className="pt-2">
-                <Link
-                  href={cta.href}
-                  onClick={() => onMobileMenuToggle()}
-                  aria-label={cta.ariaLabel}
-                  className="btn btn-primary w-full px-6 py-3 text-body-md min-h-[44px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
-                >
-                  {cta.label}
-                </Link>
+                {'onClick' in cta && cta.onClick ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      cta.onClick!();
+                      onMobileMenuToggle?.();
+                    }}
+                    aria-label={cta.ariaLabel}
+                    className="btn btn-primary w-full px-6 py-3 text-body-md min-h-[44px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+                  >
+                    {cta.label}
+                  </button>
+                ) : (
+                  <Link
+                    href={cta.href!}
+                    onClick={() => onMobileMenuToggle?.()}
+                    aria-label={cta.ariaLabel}
+                    className="btn btn-primary w-full px-6 py-3 text-body-md min-h-[44px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+                  >
+                    {cta.label}
+                  </Link>
+                )}
               </div>
             )}
           </div>

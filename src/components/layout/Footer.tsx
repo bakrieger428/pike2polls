@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { FooterSignupTrigger } from './FooterSignupTrigger';
 
 /**
  * Footer Component
@@ -16,6 +17,13 @@ export interface FooterLink {
   label: string;
   href: string;
   ariaLabel?: string;
+  /**
+   * Optional render override. When provided, this node is rendered inside the
+   * `<li>` in place of the default `<Link>`. Useful for swapping a nav entry
+   * for a client-side trigger (e.g., a modal opener) while keeping the same
+   * type signature.
+   */
+  render?: React.ReactNode;
 }
 
 export interface FooterSection {
@@ -67,7 +75,7 @@ const defaultSections: FooterSection[] = [
     title: 'Quick Links',
     links: [
       { label: 'Home', href: '/' },
-      { label: 'Sign Up', href: '/signup' },
+      { label: 'Sign Up', href: '/signup', render: <FooterSignupTrigger /> },
       { label: 'FAQ', href: '/faq' },
     ],
   },
@@ -200,13 +208,15 @@ export function Footer({
               <ul className="space-y-2">
                 {section.links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-body-md text-text-secondary hover:text-primary-600 focus-visible:outline-focus-ring focus-visible:outline-offset-2 rounded"
-                      aria-label={link.ariaLabel}
-                    >
-                      {link.label}
-                    </Link>
+                    {link.render ?? (
+                      <Link
+                        href={link.href}
+                        className="text-body-md text-text-secondary hover:text-primary-600 focus-visible:outline-focus-ring focus-visible:outline-offset-2 rounded"
+                        aria-label={link.ariaLabel}
+                      >
+                        {link.label}
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

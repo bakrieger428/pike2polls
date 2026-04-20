@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 
 /**
@@ -59,6 +61,12 @@ export interface HeroSectionProps {
    * Additional className
    */
   className?: string;
+
+  /**
+   * Optional click handler for the primary CTA. When provided, the primary CTA
+   * renders as a `<button>` that invokes this handler instead of navigating.
+   */
+  onPrimaryClick?: () => void;
 }
 
 export function HeroSection({
@@ -68,6 +76,7 @@ export function HeroSection({
   secondaryCTA = { label: 'Learn More', href: '/faq', ariaLabel: 'Learn more about the program' },
   backgroundClass = 'bg-gradient-to-br from-primary-50 to-secondary-50',
   className,
+  onPrimaryClick,
 }: HeroSectionProps) {
   return (
     <section
@@ -86,13 +95,24 @@ export function HeroSection({
             {description}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              href={primaryCTA.href}
-              aria-label={primaryCTA.ariaLabel}
-              className="btn btn-primary px-8 py-4 text-body-lg min-h-[48px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
-            >
-              {primaryCTA.label}
-            </Link>
+            {onPrimaryClick ? (
+              <button
+                type="button"
+                onClick={onPrimaryClick}
+                aria-label={primaryCTA.ariaLabel}
+                className="btn btn-primary px-8 py-4 text-body-lg min-h-[48px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+              >
+                {primaryCTA.label}
+              </button>
+            ) : (
+              <Link
+                href={primaryCTA.href}
+                aria-label={primaryCTA.ariaLabel}
+                className="btn btn-primary px-8 py-4 text-body-lg min-h-[48px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-primary-700 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
+              >
+                {primaryCTA.label}
+              </Link>
+            )}
             <Link
               href={secondaryCTA.href}
               aria-label={secondaryCTA.ariaLabel}

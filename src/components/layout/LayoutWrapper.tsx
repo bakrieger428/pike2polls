@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Header } from './Header';
+import { useRideSignupClosed } from '@/components/RideSignupClosedProvider';
 
 export interface LayoutWrapperProps {
   children: React.ReactNode;
@@ -13,6 +14,7 @@ export interface LayoutWrapperProps {
  */
 export function LayoutWrapper({ children }: LayoutWrapperProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { open } = useRideSignupClosed();
 
   return (
     <>
@@ -24,7 +26,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
           { label: 'FAQ', href: '/faq' },
           { label: 'Rides to the Polls', href: '/rides-to-polls' },
         ]}
-        cta={{ label: 'Sign Up', href: '/signup', ariaLabel: 'Sign up for a ride to the polls' }}
+        cta={{ label: 'Sign Up', onClick: open, ariaLabel: 'View rides signup status' }}
         isMobileMenuOpen={isMobileMenuOpen}
         onMobileMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
       />

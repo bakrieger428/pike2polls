@@ -1,13 +1,13 @@
-import Link from 'next/link';
 import { Card, Alert } from '@/components/ui';
 import { Container } from '@/components/layout';
-import { HeroSection } from '@/components/HeroSection';
+import { HomeHero } from '@/components/home/HomeHero';
+import { HomeCTASection } from '@/components/home/HomeCTASection';
 
 export default function HomePage() {
   return (
     <>
       {/* Hero Section */}
-      <HeroSection />
+      <HomeHero />
 
       {/* How It Works Section */}
       <section className="py-section bg-background" aria-labelledby="how-it-works-heading">
@@ -293,25 +293,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-section bg-primary-600" aria-labelledby="cta-heading">
-        <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 id="cta-heading" className="text-display-lg font-bold text-white mb-6 text-balance">
-              Ready to Vote? Let&apos;s Get You There.
-            </h2>
-            <p className="text-body-lg text-white/90 mb-8 text-balance">
-              Don&apos;t let transportation stand in the way of your voice.
-              Sign up today for your free ride to the polls.
-            </p>
-            <Link
-              href="/signup"
-              className="btn bg-secondary-500 text-white px-8 py-4 text-body-lg min-h-[48px] inline-flex items-center justify-center gap-2 rounded-button font-medium transition-all duration-200 hover:bg-secondary-600 focus-visible:outline-focus-ring focus-visible:outline-offset-2"
-            >
-              Sign Up Now
-            </Link>
-          </div>
-        </Container>
-      </section>
+      <HomeCTASection />
     </>
   );
 }
