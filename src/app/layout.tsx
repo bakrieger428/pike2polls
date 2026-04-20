@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Footer } from "@/components/layout";
 import { LayoutWrapper } from "@/components/layout/LayoutWrapper";
+import { RideSignupClosedProvider } from "@/components/RideSignupClosedProvider";
 
 export const metadata: Metadata = {
   title: "Pike2ThePolls - Ride to the Polls",
@@ -20,19 +21,21 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <LayoutWrapper>
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-        </LayoutWrapper>
+        <RideSignupClosedProvider>
+          <LayoutWrapper>
+            <main id="main-content" className="flex-1">
+              {children}
+            </main>
+          </LayoutWrapper>
 
-        <Footer
-          organization="Pike 2 The Polls"
-          contact={{
-            email: "support@pike2thepolls.com",
-            phone: "(317) 978-1131"
-          }}
-        />
+          <Footer
+            organization="Pike 2 The Polls"
+            contact={{
+              email: "support@pike2thepolls.com",
+              phone: "(317) 978-1131"
+            }}
+          />
+        </RideSignupClosedProvider>
       </body>
     </html>
   );
